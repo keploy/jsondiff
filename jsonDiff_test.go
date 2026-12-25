@@ -453,10 +453,10 @@ func TestSprintJSONDiff(t *testing.T) {
 		},
 		{
 			expectedStringA: []string{
-				"12c125afe3a7407f86662493532d9ec9e02a29ae4eafbd5dcf6804838d9a309f",
+				"f01df79822de3ae81bc83ea891a2cc85605e16012e227887fb4180170d93c999",
 			},
 			expectedStringB: []string{
-				"f93548bac015173b19c04044be31e0f2e73b84c1ac16f89c597f563f8445e04b",
+				"d4197c25acb57b894e214b7e367648b989768ac20a47a77e0801ba7beeec10a5",
 			},
 			json1: "{\"longKeyWithSimilarTextButSlightlyDifferentEndingA\":\"value1\"}",
 			json2: "{\"longKeyWithSimilarTextButSlightlyDifferentEndingB\":\"value1\"}",
@@ -464,10 +464,10 @@ func TestSprintJSONDiff(t *testing.T) {
 		},
 		{
 			expectedStringA: []string{
-				"9cac2220ac73f8abd3a13d9fbc4249bd481f0188590a26e87f87d354078c9dfa",
+				"4fa8754c19301f28684004aa83c120a417187fa841dfc85696981cc98a2277eb",
 			},
 			expectedStringB: []string{
-				"ea18ec7619618dd08777bf00afd74100cf0ae6ea4f914bd26417621b9419a3b8",
+				"94e2028e51cf7933a81a387571bc0801ab5cd7cab27699fea87d9a977ac00120",
 			},
 			json1: "{\"paragraph\":\"This is a long paragraph with many words. The quick brown fox jumps over the lazy dog. A random word will change in the middle of this sentence.\"}",
 			json2: "{\"paragraph\":\"This is a long paragraph with many words. The quick brown fox jumps over the lazy dog. A random word will change in the middle of this phrase.\"}",
@@ -486,10 +486,10 @@ func TestSprintJSONDiff(t *testing.T) {
 		},
 		{
 			expectedStringA: []string{
-				"56a9a0b500759fdb334d3977aac390d18c11fb8e5e10d269ff8f65e034604ea7",
+				"e1925ea3d7ef81e6d1591c67cdd1386927b7417a524d44464b117ba2765ba77b",
 			},
 			expectedStringB: []string{
-				"546b08086b296dc7df590f37e5afb965ed58c129fcc09800bca7416a41515e34",
+				"429dbb43f9d5b25a90b2b47351e0d131c0bebc3c0ff2c9769cc3835a3b6f1ba8",
 			},
 			json1: "{\"longKey\":\"This is a long key with many words and a subtle change at the end of this sentence.\"}",
 			json2: "{\"longKey\":\"This is a long key with many words and a subtle change at the end of this phrase.\"}",
@@ -508,10 +508,10 @@ func TestSprintJSONDiff(t *testing.T) {
 		},
 		{
 			expectedStringA: []string{
-				"d190663b3f566e3fc02a1fb599851f1debda96ebf0fdc14e111e52149a99cf25",
+				"88a30be9d171671e4b9905d6660ed5fbfe10044094344b3433f62f886c7f7ca6",
 			},
 			expectedStringB: []string{
-				"b0722e878e6f8d4ba5b7bd6ccb1cca44e38d6f9f2e102d23badb4f4e1cae5852",
+				"ded2ea86cb267dc523aa9adc5c564c312c9ef326b01a37b20a274fccba1c2e99",
 			},
 			json1: "{\"level1\":{\"level2\":{\"level3\":{\"longKey\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoxLCJmaXJzdE5hbWUiOiJTdGVybGluZyIsImxhc3ROYW1lIjoiU2F1ZXIiLCJlbWFpbCI6Ik1hc29uLkdvbGRuZXI0OUBob3RtYWlsLmNvbSIsInBhc3N3b3JkIjoiZGFhOTMyMGY1YzU4NDRiODRiMjhlMDE2YjRiOGM0MGIiLCJjcmVhdGVkQXQiOiIyMDIzLTEyLTA4VDE4OjE2OjQxLjYzOFoiLCJ1cGRhdGVkQXQiOm51bGwsImRlbGV0ZWRBdCI6bnVsbH0sImlhdCI6MTcxOTM0MzYzOCwiZXhwIjoxNzE5NDMwMDM4fQ.Kgm3Lmbg97M_QQP5Gn9q4suRYEF7_n4ITqehV4i7t_s is a very long value with many descriptive words and phrases to make it lengthy.\"}}}}",
 			json2: "{\"level1\":{\"level2\":{\"level3\":{\"longKey\":\"This is a very long value with many descriptive words and phrases to make it extensive.\"}}}}",
@@ -530,9 +530,9 @@ func TestSprintJSONDiff(t *testing.T) {
 		},
 		{
 			expectedStringA: []string{
-				"9776cf81505093952b85a8885cd84a713dfdbfc1367ab77de74c066c2d767678",
+				"5797ed5bc87f092807d7184eb4a819a01628ef4529ed43c380857391578800e0",
 			},
-			expectedStringB: []string{"c652c8abb9793fc7073a55f9c5126b92a486afd7aadb194397ea88ff09582cfc"},
+			expectedStringB: []string{"0e715b57d15e23e3444dbc07192bcf18da10cdc6b095a0649c56ccc19758ab1a"},
 			json1:           "{\"level1\":{\"level2\":{\"level3\":{\"longKeyWithMinorChangeA\":\"This is a very long value that remains mostly the same.\"}}}}",
 			json2:           "{\"level1\":{\"level2\":{\"level3\":{\"longKeyWithMinorChangeB\":\"This is a very long value that remains mostly the same.\"}}}}",
 			name:            "long nested structures with slight key changes",
@@ -550,9 +550,9 @@ func TestSprintJSONDiff(t *testing.T) {
 		},
 		{
 			expectedStringA: []string{
-				"2cf4331f583b813f6d368fd604c582f860eff645fe98541396095a52d08bf635",
+				"2a04c7ab1740e32745705682aceae8e2a053243c74e108318c7064621a0a72ae",
 			},
-			expectedStringB: []string{"e8916e02d1a0f3b95983c52e67b122d18f8f7c12f36877bc08e66fdbc841605e"},
+			expectedStringB: []string{"7b09efaa25d6c0e88d3fe0c428c1df5ffe13765bcbdf7123b4cc15e84d5a436f"},
 			json1:           "{\"nested\":{\"longParagraph\":\"This is a long paragraph. It contains multiple sentences. Each sentence has many words. One sentence will be different in the second JSON.\"}}",
 			json2:           "{\"nested\":{\"longParagraph\":\"This is a long paragraph. It contains multiple sentences. Each sentence has many words. One phrase will be different in the second JSON.\"}}",
 			name:            "long paragraphs with nested arrays and maps",
@@ -956,4 +956,49 @@ func FuzzCompareJSON(f *testing.F) {
 		// Fuzz the function that was originally panicking
 		_ = extractKey(json1)
 	})
+}
+
+func TestBreakLines(t *testing.T) {
+	line := strings.Repeat("a", maxLineLength)
+	const red, reset = "\x1b[31m", "\x1b[0m"
+
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{name: "empty", input: "", want: ""},
+		{name: "exactly one full line", input: line, want: line},
+		{name: "one character over", input: line + "b", want: line + "\nb"},
+		{name: "wraps more than once", input: line + line + "b", want: line + "\n" + line + "\nb"},
+		{name: "newline after a full line is not doubled", input: line + "\nb", want: line + "\nb"},
+		{name: "multi-byte character at the wrap", input: line + "é", want: line + "\né"},
+		{name: "colored character at the wrap", input: line + red + "b" + reset, want: line + red + "\nb" + reset},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := breakLines(tt.input); got != tt.want {
+				t.Errorf("breakLines(%q)\n got %q\nwant %q", tt.input, got, tt.want)
+			}
+		})
+	}
+}
+
+// A wrapped diff must still hold every character of the values it compares.
+func TestCompareJSONKeepsWrappedCharacters(t *testing.T) {
+	id := "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+	expected := fmt.Sprintf(`{"a":{"id":%q,"n":1}}`, id)
+	actual := fmt.Sprintf(`{"a":{"id":%q,"n":2}}`, id)
+
+	diff, err := CompareJSON([]byte(expected), []byte(actual), nil, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for side, out := range map[string]string{"expected": diff.Expected, "actual": diff.Actual} {
+		text := removeANSIColorCodes(out)
+		if !strings.Contains(strings.ReplaceAll(text, "\n", ""), id) {
+			t.Errorf("%s side lost part of %q:\n%s", side, id, text)
+		}
+	}
 }

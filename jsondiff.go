@@ -747,16 +747,17 @@ func breakLines(input string) string {
 			ansiSequenceBuilder.WriteRune(char) // Add the start of the ANSI sequence to the builder
 		case isControlCharacter(char) && char != '\n':
 			currentLine.WriteRune(char) // Add control characters directly to the current line
-		case lineLength >= maxLineLength:
-			output.WriteString(currentLine.String()) // Add the current line to the output
-			output.WriteRune('\n')                   // Add a newline character
-			currentLine.Reset()                      // Reset the current line builder
-			lineLength = 0                           // Reset the line length counter
 		case char == '\n':
 			output.WriteString(currentLine.String()) // Add the current line to the output
 			output.WriteRune(char)                   // Add the newline character
 			currentLine.Reset()                      // Reset the current line builder
 			lineLength = 0                           // Reset the line length counter
+		case lineLength >= maxLineLength:
+			output.WriteString(currentLine.String()) // Add the current line to the output
+			output.WriteRune('\n')                   // Add a newline character
+			currentLine.Reset()                      // Reset the current line builder
+			currentLine.WriteRune(char)              // Start the next line with the character that did not fit
+			lineLength = 1                           // Count that character
 		default:
 			currentLine.WriteRune(char) // Add the character to the current line
 			lineLength++                // Increment the line length counter
